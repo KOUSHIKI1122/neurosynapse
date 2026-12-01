@@ -1,5 +1,5 @@
 
-<p align="center"><img src="banner.html" alt="Neuro-Synapse: Rewire on purpose" width="100%"></p>
+<p align="center"><a href="https://neurosynapsee.netlify.app/"><img src="neuro-synapse-banner.gif" alt="Neuro-Synapse: Rewire on purpose" width="100%"></a></p>
 
 # Neuro-Synapse
 
