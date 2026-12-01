@@ -1,5 +1,5 @@
 
-<p align="center"><img src="neuro-synapse-banner-live.html" alt="Neuro-Synapse: Rewire on purpose" width="100%"></p>
+<p align="center"><img src="banner.html" alt="Neuro-Synapse: Rewire on purpose" width="100%"></p>
 
 # Neuro-Synapse
 
