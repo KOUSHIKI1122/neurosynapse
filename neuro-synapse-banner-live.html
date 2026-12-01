@@ -1,0 +1,102 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+html,body{width:100vw;height:100vh;overflow:hidden;background:#02060d;color:#e8f6ff;font-family:'Inter','DejaVu Sans',sans-serif}
+#bg,#brain{position:absolute;inset:0;width:100%;height:100%}
+.txt{position:absolute;left:5%;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;z-index:3}
+.lab{font:700 calc(var(--u)*13) 'DejaVu Sans Mono',monospace;letter-spacing:.2em;color:#6f8ea6;text-transform:uppercase;margin-bottom:calc(var(--u)*26)}
+.lab b{color:#2fc3f5;font-weight:700}
+h1{font-family:'Inter Display','Inter',sans-serif;font-weight:900;font-size:calc(var(--u)*100);line-height:.98;letter-spacing:-.035em;color:#fff;text-shadow:0 0 calc(var(--u)*30) rgba(47,195,245,.25)}
+h1 span{display:block;background:linear-gradient(90deg,#00e5ff 0%,#5aa8ff 50%,#ff5cb8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 calc(var(--u)*14) rgba(90,150,255,.5))}
+.sub{margin-top:calc(var(--u)*28);font-size:calc(var(--u)*21);line-height:1.5;color:#a9c2d6;max-width:calc(var(--u)*470)}
+.tags{margin-top:calc(var(--u)*30);font:700 calc(var(--u)*12) 'DejaVu Sans Mono',monospace;letter-spacing:.14em;color:#2fc3f5;text-transform:uppercase;display:flex;gap:calc(var(--u)*14);flex-wrap:wrap}
+.tags i{color:#ff4fb0;font-style:normal}
+.pill{position:absolute;z-index:4;right:4%;top:calc(var(--u)*92);border:1px solid #2fc3f5;border-radius:99px;padding:calc(var(--u)*5) calc(var(--u)*14);font:700 calc(var(--u)*11) 'DejaVu Sans Mono',monospace;letter-spacing:.2em;color:#7fe3ff}
+.cta{margin-top:calc(var(--u)*26);align-self:flex-start;padding:calc(var(--u)*11) calc(var(--u)*26);background:linear-gradient(90deg,#00e5ff,#5aa8ff 55%,#ff5cb8);color:#04101e;font:800 calc(var(--u)*12) 'DejaVu Sans Mono',monospace;letter-spacing:.24em;border-radius:calc(var(--u)*6);text-transform:uppercase;box-shadow:0 0 calc(var(--u)*24) rgba(110,140,255,.45)}
+.hud{position:absolute;z-index:4;font:700 calc(var(--u)*11) 'DejaVu Sans Mono',monospace;letter-spacing:.14em;color:#4f7088;text-transform:uppercase}
+.scan{position:absolute;inset:0;z-index:5;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+.vig{position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(ellipse at 70% 50%,transparent 45%,rgba(0,0,0,.65) 100%)}
+.br{position:absolute;z-index:4;width:calc(var(--u)*26);height:calc(var(--u)*26);border:calc(var(--u)*2) solid #2fc3f5;opacity:.8}
+h1 span{background-size:220% 100%}
+</style></head><body>
+<canvas id="bg"></canvas><canvas id="brain"></canvas>
+<div class="txt"><div class="lab"><b>Neuro-Synapse</b> &nbsp;//&nbsp; Autonomous Plasticity Sandbox</div>
+<h1>Rewire<span>on purpose.</span></h1>
+<div class="sub">Stress prunes synapses. Rest, learning and connection grow them back.</div>
+<div class="tags"><span>Neuroplasticity</span><i>/</i><span>280 neurons</span><i>/</i><span>Live simulation</span></div><div class="cta">Open the sandbox</div></div>
+<div class="br" style="left:2.2%;top:4%;border-right:0;border-bottom:0"></div><div class="br" style="right:2.2%;top:4%;border-left:0;border-bottom:0"></div>
+<div class="br" style="left:2.2%;bottom:4%;border-right:0;border-top:0"></div><div class="br" style="right:2.2%;bottom:4%;border-left:0;border-top:0"></div>
+<div class="pill">&#9679; LISTENING</div><div class="hud" style="right:4%;top:7%">sys.online &nbsp;&#9679; &nbsp;synaptic density 0.82</div>
+<div class="hud" style="right:4%;bottom:7%">neurosynapsee.netlify.app</div>
+<div class="scan"></div><div class="vig"></div>
+<script>
+const Wd=innerWidth,Ht=innerHeight,U=Ht/640,CAP=/capture/.test(location.search);document.body.style.setProperty('--u',U+'px');
+const bg=document.getElementById('bg'),cv=document.getElementById('brain');
+const DPR=CAP?1:Math.min(2,devicePixelRatio||1);[bg,cv].forEach(c=>{c.width=Wd*DPR;c.height=Ht*DPR});
+const b=bg.getContext('2d'),g=cv.getContext('2d');b.scale(DPR,DPR);
+function rng(s){return()=>(s=(s*16807)%2147483647)/2147483647}const r=rng(77);
+// static background
+let gr=b.createRadialGradient(Wd*.72,Ht*.5,0,Wd*.72,Ht*.5,Wd*.6);gr.addColorStop(0,'#07203f');gr.addColorStop(.5,'#04101e');gr.addColorStop(1,'#02060d');b.fillStyle=gr;b.fillRect(0,0,Wd,Ht);
+let gm=b.createRadialGradient(Wd*.05,Ht*.1,0,Wd*.05,Ht*.1,Wd*.35);gm.addColorStop(0,'rgba(120,20,120,.28)');gm.addColorStop(1,'transparent');b.fillStyle=gm;b.fillRect(0,0,Wd,Ht);
+let gb=b.createLinearGradient(0,Ht*.55,0,Ht);gb.addColorStop(0,'transparent');gb.addColorStop(1,'rgba(150,20,110,.35)');b.fillStyle=gb;b.fillRect(0,0,Wd,Ht);
+// 3D brain model
+const ell=(x,y,z,cx,cy,cz,a,bb,c)=>((x-cx)/a)**2+((y-cy)/bb)**2+((z-cz)/c)**2<1;
+function inside(x,y,z){
+  if(ell(x,y,z,0,.05,0,.82,.62,1.05)&&y>-.42&&Math.abs(x)>.025)return 1;
+  if(ell(Math.abs(x),y,z,.5,-.3,.28,.3,.2,.52))return 1;
+  if(ell(x,y,z,0,-.42,-.78,.5,.25,.32))return 1;
+  if(Math.hypot(x,z+.18)<.13+.0*y&&y<-.38&&y>-1.05)return 1;
+  return 0}
+const shrink=(x,y,z)=>inside(x*1.16,(y-.05)*1.16+.05,z*1.16);
+const N=[];let tries=0;
+while(N.length<560&&tries++<400000){const x=(r()*2-1)*.95,y=r()*1.9-1.1,z=(r()*2-1)*1.15;if(!inside(x,y,z))continue;
+  const shell=!shrink(x,y,z);if(!shell&&r()>.18)continue;
+  if(N.some(n=>(n.x-x)**2+(n.y-y)**2+(n.z-z)**2<.085**2))continue;N.push({x,y,z,h:r(),ph:r()})}
+const E=[],adj=N.map(()=>[]);
+N.forEach((a,i)=>{N.map((n,j)=>({j,d:Math.hypot(n.x-a.x,n.y-a.y,n.z-a.z)})).filter(o=>o.j!==i&&o.d<.27).sort((p,q)=>p.d-q.d).slice(0,4).forEach(o=>{if(!adj[i].includes(o.j)){adj[i].push(o.j);adj[o.j].includes(i)||adj[o.j].push(i);E.push([i,o.j])}})});
+// pulses: random-walk chains
+const PU=Array.from({length:16},(_,k)=>{let cur=(r()*N.length)|0,prev=-1;const ch=[cur];for(let s=0;s<7;s++){const o=adj[cur].filter(x=>x!==prev);if(!o.length)break;const nx=o[(r()*o.length)|0];prev=cur;cur=nx;ch.push(cur)}return{ch,off:r(),k:1+(k%2)}});
+// sprites
+function sprite(c1,c2,sz){const c=document.createElement('canvas');c.width=c.height=sz;const x=c.getContext('2d'),gr=x.createRadialGradient(sz/2,sz/2,0,sz/2,sz/2,sz/2);gr.addColorStop(0,c1);gr.addColorStop(.25,c2);gr.addColorStop(1,'transparent');x.fillStyle=gr;x.fillRect(0,0,sz,sz);return c}
+const SP={cy:sprite('#fff','rgba(90,210,255,.65)',64),wh:sprite('#fff','rgba(200,240,255,.6)',64),pk:sprite('#fff','rgba(255,79,176,.75)',64),hd:sprite('#fff','rgba(255,120,200,.9)',96)};
+// dust
+const DU=Array.from({length:60},()=>({x:r(),y:r(),z:r(),k:1+((r()*2)|0)}));
+// render
+const TAU=Math.PI*2,f=3.6;
+function ring(t,tilt,rad,sx,sy,S,rot,dash){g.beginPath();let first=1;for(let i=0;i<=120;i++){const a=i/120*TAU+rot;let x=Math.cos(a)*rad,z=Math.sin(a)*rad,y=0;const y2=y*Math.cos(tilt)-z*Math.sin(tilt),z2=y*Math.sin(tilt)+z*Math.cos(tilt);const k=f/(f-z2);const px=sx+x*k*S,py=sy-y2*k*S;if(dash&&((i/3)|0)%2){first=1;continue}first?g.moveTo(px,py):g.lineTo(px,py);first=0}g.stroke()}
+function renderFrame(t){
+  g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,Wd,Ht);
+  const cx=Wd*.73,cy=Ht*.5,S=Ht*.35,th=.9*Math.sin(t*TAU)+.35,ph=.16+.05*Math.cos(t*TAU),ct=Math.cos(th),st=Math.sin(th),cp=Math.cos(ph),sp=Math.sin(ph);
+  // grid floor, scrolls one cell per loop
+  g.strokeStyle='rgba(47,195,245,.13)';g.lineWidth=1;const hz=Ht*.8;
+  for(let i=-24;i<=24;i++){g.beginPath();g.moveTo(cx+i*Wd*.012,hz);g.lineTo(cx+i*Wd*.12,Ht);g.stroke()}
+  for(let k=0;k<9;k++){const u=(k+t)/9,y=hz+Math.pow(u,2.2)*(Ht-hz);g.beginPath();g.moveTo(0,y);g.lineTo(Wd,y);g.stroke()}
+  // glow behind brain
+  const br=1+.06*Math.sin(t*TAU);const rg=g.createRadialGradient(cx,cy,0,cx,cy,S*1.7*br);rg.addColorStop(0,'rgba(40,140,255,.26)');rg.addColorStop(.6,'rgba(120,60,200,.10)');rg.addColorStop(1,'transparent');g.fillStyle=rg;g.fillRect(0,0,Wd,Ht);
+  // rings (behind half then brain then front half would be nicer; draw faint)
+  g.lineWidth=1.3*U;g.strokeStyle='rgba(79,208,255,.45)';ring(t,1.25,1.55,cx,cy,S,t*TAU,true);
+  g.strokeStyle='rgba(255,79,176,.35)';ring(t,1.0,1.85,cx,cy,S,-t*TAU*2,true);
+  // project nodes
+  const P=N.map(n=>{const x1=n.x*ct+n.z*st,z1=-n.x*st+n.z*ct,y2=n.y*cp-z1*sp,z2=n.y*sp+z1*cp,k=f/(f-z2);return{x:cx+x1*k*S,y:cy-y2*k*S,z:z2,k,d:Math.max(0,Math.min(1,(z2+1.3)/2.6))}});
+  const sweepX=cx-S*1.3+S*2.6*t;
+  g.globalCompositeOperation='lighter';
+  E.forEach(([i,j])=>{const a=P[i],c=P[j],d=(a.d+c.d)/2,hot=N[i].h>.94||N[j].h>.94;
+    const fl=hot?.5+.5*Math.sin((t*2+N[i].ph)*TAU):0;
+    g.strokeStyle=hot?`rgba(255,79,176,${.12+.55*d*fl+.1})`:`rgba(70,${170+d*60|0},245,${.06+.4*d})`;g.lineWidth=(.5+.9*d)*U;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(c.x,c.y);g.stroke()});
+  N.forEach((n,i)=>{const p=P[i],hot=n.h>.94,sw=Math.max(0,1-Math.abs(p.x-sweepX)/(S*.28));
+    const sz=(hot?8.5:3.6+n.h*2.2)*U*p.k*(.7+.5*p.d)*(1+sw*.35);const img=hot?SP.pk:(n.h>.62?SP.wh:SP.cy);g.globalAlpha=Math.min(1,.2+.6*p.d+sw*.25);g.drawImage(img,p.x-sz,p.y-sz,sz*2,sz*2)});
+  g.globalAlpha=1;
+  // pulses
+  PU.forEach(pu=>{const L=pu.ch.length-1;if(L<1)return;const u=((t*pu.k+pu.off)%1);
+    for(let tr=0;tr<9;tr++){const uu=u-tr*.018;if(uu<0)continue;const q=uu*L,i=Math.min(L-1,q|0),fr=q-i,a=P[pu.ch[i]],c=P[pu.ch[i+1]];const x=a.x+(c.x-a.x)*fr,y=a.y+(c.y-a.y)*fr,z=a.d+(c.d-a.d)*fr;
+      const sz=(tr?8-tr*.7:20)*U*(.6+.7*z);g.globalAlpha=(tr?.5*(1-tr/9):1);g.drawImage(tr?SP.pk:SP.hd,x-sz,y-sz,sz*2,sz*2)}});
+  g.globalAlpha=1;
+  // dust
+  DU.forEach(d=>{const y=((d.y-t*d.k*.5)%1+1)%1;const x=d.x*Wd,py=y*Ht;g.globalAlpha=.1+.4*d.z;g.fillStyle='#8fe8ff';g.fillRect(x,py,1.4*U,1.4*U)});
+  g.globalAlpha=1;g.globalCompositeOperation='source-over';
+  document.querySelector('h1 span').style.backgroundPosition=(100-((t*2)%1)*100)+'% 0';
+  document.querySelector('.pill').style.opacity=.55+.45*Math.abs(Math.sin(t*TAU*1.5));
+}
+window.renderFrame=renderFrame;
+if(!CAP){const T=9000;(function loop(n){renderFrame((n%T)/T);requestAnimationFrame(loop)})(0);requestAnimationFrame(function l(n){renderFrame((n%T)/T);requestAnimationFrame(l)})}
+document.title='ready';
+</script></body></html>
