@@ -1,5 +1,4 @@
-# neurosynapse
-https://neurosynapsee.netlify.app/
+
 <p align="center"><img src="neuro-synapse-banner.gif" alt="Neuro-Synapse: Rewire on purpose" width="100%"></p>
 
 # Neuro-Synapse
